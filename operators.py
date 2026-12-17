@@ -33,7 +33,9 @@ def tilda(x):
 def factorial(x):
     if x<0 :
         raise ValueError("atseret(!) cannot be negative")
-
+    if x != int(x):
+        raise ValueError("Atseret must not be on a decimal number")
+    x=int(x)
     num = x
     result = 1
     while(num!=0):
@@ -81,7 +83,9 @@ try:
     print(operators["#"].action(18))     # 9
     print(operators["#"].action(2.3))    # 5
     print(operators["~"].action(---5))    # 5
-
+    print(operators["!"].action(5))     # 120
+    print(operators["!"].action(0))     # 1
+    print(operators["!"].action(-3))    # שגיאה
 
 except ValueError as e:
     print(f"Error caught: {e}")
