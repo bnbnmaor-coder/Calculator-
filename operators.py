@@ -7,18 +7,7 @@ class operator:
     position:str
     action:callable
 
-operators = {"+":operator(priority=1,num_operands=2,position="infix",action=(lambda x,y: x+y)),
-          "-":operator(priority=1,num_operands=2,position="infix",action=(lambda x,y: x-y)),
-          "*":operator(priority=2,num_operands=2,position="infix",action=(lambda x,y: x*y)),
-          "/":operator(priority=2,num_operands=2,position="infix",action=(lambda x,y: x/y)),
-          "^":operator(priority=3,num_operands=2,position="infix",action=(lambda x,y: pow(x,y))),
-          "%":operator(priority=4,num_operands=2,position="infix",action=modulu),
-          "&":operator(priority=5,num_operands=2,position="infix",action=max),
-          "&":operator(priority=5,num_operands=2,position="infix",action=min),
-          "@":operator(priority=5,num_operands=2,position="infix",action=average),
-          "~":operator(priority=6,num_operands=2,position="prefix",action=tilda),
-          "!":operator(priority=6,num_operands=1,position="postfix",action=factorial),
-          "#":operator(priority=6,num_operands=1,position="postfix",action=digit_sum)}
+
 
 
 
@@ -52,9 +41,21 @@ def factorial(x):
 def digit_sum(x):
     pass
        
+operators = {"+":operator(priority=1,num_operands=2,position="infix",action=(lambda x,y: x+y)),
+          "-":operator(priority=1,num_operands=2,position="infix",action=(lambda x,y: x-y)),
+          "*":operator(priority=2,num_operands=2,position="infix",action=(lambda x,y: x*y)),
+          "/":operator(priority=2,num_operands=2,position="infix",action=(lambda x,y: x/y)),
+          "^":operator(priority=3,num_operands=2,position="infix",action=(lambda x,y: pow(x,y))),
+          "%":operator(priority=4,num_operands=2,position="infix",action=modulu),
+          "&":operator(priority=5,num_operands=2,position="infix",action=max),
+          "&":operator(priority=5,num_operands=2,position="infix",action=min),
+          "@":operator(priority=5,num_operands=2,position="infix",action=average),
+          "~":operator(priority=6,num_operands=2,position="prefix",action=tilda),
+          "!":operator(priority=6,num_operands=1,position="postfix",action=factorial),
+          "#":operator(priority=6,num_operands=1,position="postfix",action=digit_sum)}
 
 
-
+print(operators["+"].action(3, 4))   # 7
 
 
 
