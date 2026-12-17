@@ -1,17 +1,21 @@
 from dataclasses import dataclass
-import math
 @dataclass
 class operator:
     priority:int
     num_operands:int
     position:str
-    action:operator
+    action:callable
 
 
 
-
+def divide(x,y):
+    if y==0 :
+        raise ValueError("Cannot divide by zero")
+    return x/y
 
 def modulu(x,y):
+    if y==0 :
+        raise ValueError("Cannot modulu by zero")
     return x%y
 
 def maximum(x,y):
@@ -59,7 +63,7 @@ def digit_sum(x):
 operators = {"+":operator(priority=1,num_operands=2,position="infix",action=(lambda x,y: x+y)),
           "-":operator(priority=1,num_operands=2,position="infix",action=(lambda x,y: x-y)),
           "*":operator(priority=2,num_operands=2,position="infix",action=(lambda x,y: x*y)),
-          "/":operator(priority=2,num_operands=2,position="infix",action=(lambda x,y: x/y)),
+          "/":operator(priority=2,num_operands=2,position="infix",action=divide),
           "^":operator(priority=3,num_operands=2,position="infix",action=(lambda x,y: pow(x,y))),
           "%":operator(priority=4,num_operands=2,position="infix",action=modulu),
           "$":operator(priority=5,num_operands=2,position="infix",action=maximum),
@@ -85,7 +89,9 @@ try:
     print(operators["~"].action(---5))    # 5
     print(operators["!"].action(5))     # 120
     print(operators["!"].action(0))     # 1
-    print(operators["!"].action(-3))    # שגיאה
+    print(operators["/"].action(6, 3))   # 2.0
+    print(operators["%"].action(7, 0))   # שגיאה
+
 
 except ValueError as e:
     print(f"Error caught: {e}")
