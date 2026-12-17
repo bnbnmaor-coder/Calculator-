@@ -27,8 +27,8 @@ def minimum(x,y):
 def average(x,y):
     return (x+y)/2
 
-def tilda():
-    pass
+def tilda(x):
+    return x * (-1)
 
 def factorial(x):
     if x<0 :
@@ -63,7 +63,7 @@ operators = {"+":operator(priority=1,num_operands=2,position="infix",action=(lam
           "$":operator(priority=5,num_operands=2,position="infix",action=maximum),
           "&":operator(priority=5,num_operands=2,position="infix",action=minimum),
           "@":operator(priority=5,num_operands=2,position="infix",action=average),
-          "~":operator(priority=6,num_operands=2,position="prefix",action=tilda),
+          "~":operator(priority=6,num_operands=1,position="prefix",action=tilda),
           "!":operator(priority=6,num_operands=1,position="postfix",action=factorial),
           "#":operator(priority=6,num_operands=1,position="postfix",action=digit_sum)}
 
@@ -80,6 +80,9 @@ try:
     print(operators["#"].action(99))     # 18
     print(operators["#"].action(18))     # 9
     print(operators["#"].action(2.3))    # 5
+    print(operators["~"].action(---5))    # 5
+
+
 except ValueError as e:
     print(f"Error caught: {e}")
 
