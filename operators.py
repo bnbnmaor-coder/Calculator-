@@ -5,7 +5,7 @@ class operator:
     priority:int
     num_operands:int
     position:str
-    action:callable
+    action:operator
 
 
 
@@ -14,12 +14,12 @@ class operator:
 def modulu(x,y):
     return x%y
 
-def max(x,y):
+def maximum(x,y):
     if x > y :
         return x
     return y
 
-def min(x,y):
+def minimum(x,y):
     if x < y :
             return x
     return y
@@ -31,6 +31,9 @@ def tilda():
     pass
 
 def factorial(x):
+    if x<0 :
+        raise ValueError("atseret(!) cannot be negative")
+
     num = x
     result = 1
     while(num!=0):
@@ -39,7 +42,17 @@ def factorial(x):
     return result
 
 def digit_sum(x):
-    pass
+    # Convert number to string
+    s = str(x)
+    total = 0
+
+    # Loop through each character, convert 
+    # to digit, and add to sum
+    for ch in s:
+        if ch.isdigit():
+            total += int(ch)
+
+    return total
        
 operators = {"+":operator(priority=1,num_operands=2,position="infix",action=(lambda x,y: x+y)),
           "-":operator(priority=1,num_operands=2,position="infix",action=(lambda x,y: x-y)),
@@ -47,16 +60,26 @@ operators = {"+":operator(priority=1,num_operands=2,position="infix",action=(lam
           "/":operator(priority=2,num_operands=2,position="infix",action=(lambda x,y: x/y)),
           "^":operator(priority=3,num_operands=2,position="infix",action=(lambda x,y: pow(x,y))),
           "%":operator(priority=4,num_operands=2,position="infix",action=modulu),
-          "&":operator(priority=5,num_operands=2,position="infix",action=max),
-          "&":operator(priority=5,num_operands=2,position="infix",action=min),
+          "$":operator(priority=5,num_operands=2,position="infix",action=maximum),
+          "&":operator(priority=5,num_operands=2,position="infix",action=minimum),
           "@":operator(priority=5,num_operands=2,position="infix",action=average),
           "~":operator(priority=6,num_operands=2,position="prefix",action=tilda),
           "!":operator(priority=6,num_operands=1,position="postfix",action=factorial),
           "#":operator(priority=6,num_operands=1,position="postfix",action=digit_sum)}
 
 
-print(operators["+"].action(3, 4))   # 7
 
 
-
+try:
+    print(operators["+"].action(3, 4))   # 7
+    print(operators["$"].action(3, 7))   # מקסימום 7
+    print(operators["&"].action(3, 7))   # 3 מינימום
+    print(operators["@"].action(4, 2))   # 3 ממוצע
+    print(operators["%"].action(7, 3))   # 1 מודולו
+    print(operators["!"].action(5))      # 120 עצרת
+    print(operators["#"].action(99))     # 18
+    print(operators["#"].action(18))     # 9
+    print(operators["#"].action(2.3))    # 5
+except ValueError as e:
+    print(f"Error caught: {e}")
 
