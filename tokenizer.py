@@ -1,4 +1,4 @@
-def tokenizer(text):
+def tokenize(text):
     tokens = []
     i = 0
     operators = "+-*/^%$&@~!#"
@@ -67,7 +67,7 @@ def main():
         if x == "q":
             break
         try:
-            arr = tokenizer(x)
+            arr = tokenize(x)
             print(arr)
         except ValueError as e:
             print(f"Error caught: {e}")
