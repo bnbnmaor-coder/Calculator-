@@ -1,6 +1,9 @@
 from operators import operators
 from tokenizer import tokenize
 
+def resolve_prefix(numbers, ops):
+    if ops and operators[ops[-1]].position == "prefix":
+        apply_top(numbers, ops)
 
 def apply_top (numbers,ops):
         op = ops.pop()
@@ -31,6 +34,7 @@ def evaluate(tokens):
 
         if kind == 'number':
             numbers.append(float(symbol))
+            resolve_prefix(numbers,ops)
             i += 1
 
         elif kind == 'openSograim':
@@ -45,15 +49,20 @@ def evaluate(tokens):
             if not ops:
                 raise ValueError("There cannot be a close parentheses without an open one")  
             ops.pop()
+            resolve_prefix(numbers,ops)
             i += 1
 
         else:
             position = operators[symbol].position
             if position == "postfix":
                 ops.append(symbol)
-                apply_top(numbers,ops)
+                apply_top(numbers,ops)  
+
             elif position == "prefix":
-                pass
+                if ops and operators[ops[-1]].position == "prefix":
+                    raise ValueError("A tilde cannot follow another tilde")
+                ops.append(symbol)
+
             else:
                 while ops and operators[ops[-1]].priority >= operators[symbol].priority:
                     apply_top(numbers, ops)
@@ -73,7 +82,7 @@ def evaluate(tokens):
 
 
 def main():
-    for expr in ["5!", "3 + 4!", "123#", "2 * 3!", "!"]:
+    for expr in ["~3", "~(3+4)", "2 + ~3", "~~3", "~", "2 * ~3", "~3!", "2 ^ ~3"]:
     #expr =  input("enter a bitui: ")
         try:
             print(expr, "->", evaluate(tokenize(expr)))
