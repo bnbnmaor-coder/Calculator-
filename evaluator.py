@@ -1,14 +1,23 @@
 from operators import operators
 from tokenizer import tokenize
 
+
 def apply_top (numbers,ops):
-        if not len(numbers)>1:
-            raise ValueError("Syntax error")
-        y = numbers.pop()
-        x = numbers.pop()
         op = ops.pop()
-        result  = operators[op].action(x,y)
-        numbers.append(result)
+        count = operators[op].num_operands
+        if len(numbers) < count:
+            raise ValueError("Syntax error")
+        else:
+            if count==2:
+                y = numbers.pop()
+                x = numbers.pop()
+                result  = operators[op].action(x,y)
+                numbers.append(result)
+            elif count == 1 :
+                x = numbers.pop() 
+                result = operators[op].action(x)
+                numbers.append(result)
+                
 
 
 def evaluate(tokens):
@@ -29,7 +38,7 @@ def evaluate(tokens):
             i += 1
 
         elif kind == 'closeSograim'  :
-            if ops[-1] == '(':
+            if i>0 and tokens[i-1][0] == 'openSograim':
                 raise ValueError("There cannot be parentheses with nothing inside")
             while ops and ops[-1] != '(':
                 apply_top(numbers,ops)
@@ -38,10 +47,17 @@ def evaluate(tokens):
             ops.pop()
             i += 1
 
-        else:         
-            while ops and operators[ops[-1]].priority >= operators[symbol].priority:
-                apply_top(numbers, ops)
-            ops.append(symbol)
+        else:
+            position = operators[symbol].position
+            if position == "postfix":
+                ops.append(symbol)
+                apply_top(numbers,ops)
+            elif position == "prefix":
+                pass
+            else:
+                while ops and operators[ops[-1]].priority >= operators[symbol].priority:
+                    apply_top(numbers, ops)
+                ops.append(symbol)
             i += 1
 
     while ops: 
@@ -57,7 +73,8 @@ def evaluate(tokens):
 
 
 def main():
-    for expr in ["(3 + 4) * 2", "2 * (3 + 4)", "((2 + 3) * 4)", "3 + 4)", "(3 + 4", "()", "3 4", "", "3 *"]:
+    for expr in ["5!", "3 + 4!", "123#", "2 * 3!", "!"]:
+    #expr =  input("enter a bitui: ")
         try:
             print(expr, "->", evaluate(tokenize(expr)))
         except ValueError as e:
