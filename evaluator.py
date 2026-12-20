@@ -26,6 +26,8 @@ def apply_top (numbers,ops):
 def evaluate(tokens):
     numbers= []  #numbers stack
     ops = []     #operators stack
+    signs = []   #sign_minus stack
+    sign_count = 0
     i=0
     
     while i != len(tokens):
@@ -33,15 +35,23 @@ def evaluate(tokens):
         symbol = tokens[i][1]
 
         if kind == 'number':
-            numbers.append(float(symbol))
+            if sign_count % 2 == 1:
+                numbers.append(float(symbol)*-1)
+            else:
+                numbers.append(float(symbol))
             resolve_prefix(numbers,ops)
+            sign_count = 0
             i += 1
 
         elif kind == 'openSograim':
+            signs.append(sign_count%2)
+            sign_count = 0 
             ops.append(symbol) 
             i += 1
 
         elif kind == 'closeSograim'  :
+            if sign_count != 0:
+                raise ValueError("minus cannot come at the end")
             if i>0 and tokens[i-1][0] == 'openSograim':
                 raise ValueError("There cannot be parentheses with nothing inside")
             while ops and ops[-1] != '(':
@@ -49,10 +59,18 @@ def evaluate(tokens):
             if not ops:
                 raise ValueError("There cannot be a close parentheses without an open one")  
             ops.pop()
+            if signs.pop() % 2 == 1:
+                numbers[-1] = -numbers[-1]
             resolve_prefix(numbers,ops)
             i += 1
 
+        elif kind == 'sign_minus':
+            sign_count += 1
+            i += 1
+
         else:
+            if sign_count != 0:
+                raise ValueError("minus cannot come before a operator")
             position = operators[symbol].position
             if position == "postfix":
                 ops.append(symbol)
@@ -68,7 +86,8 @@ def evaluate(tokens):
                     apply_top(numbers, ops)
                 ops.append(symbol)
             i += 1
-
+    if sign_count != 0:
+        raise ValueError("minus cannot come at the end")
     while ops: 
         if ops[-1] == '(':
             raise ValueError("There cannot be a open parentheses without a close one")  
@@ -82,7 +101,7 @@ def evaluate(tokens):
 
 
 def main():
-    for expr in ["~3", "~(3+4)", "2 + ~3", "~~3", "~", "2 * ~3", "~3!", "2 ^ ~3"]:
+    for expr in ["2+-2", "2--3", "2+--3", "2+---3", "2*-(3+4)", "2--(3+4)", "2*-(3+-4)", "~-(3+4)", "2+-", "(3+-)"]:
     #expr =  input("enter a bitui: ")
         try:
             print(expr, "->", evaluate(tokenize(expr)))
