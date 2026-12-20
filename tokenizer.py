@@ -29,7 +29,7 @@ def tokenize(text):
                 raise ValueError("number cannot end with a dot")
                
             tokens.append(("number", text[start:i]))
-        # text has to be an operand or sograim
+        # text has to be an operator or sograim
         else:
             #text is sograim
             if text[i] in sograim:
