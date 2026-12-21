@@ -60,7 +60,8 @@ def digit_sum(x):
 
     return total
        
-operators = {"(":Operator(priority=0,num_operands=0,position="open",action=None),
+operators = {"neg":Operator(priority=2,num_operands=1,position="unari",action=(lambda x: -x)),
+          "(":Operator(priority=0,num_operands=0,position="open",action=None),
           "+":Operator(priority=1,num_operands=2,position="infix",action=(lambda x,y: x+y)),
           "-":Operator(priority=1,num_operands=2,position="infix",action=(lambda x,y: x-y)),
           "*":Operator(priority=2,num_operands=2,position="infix",action=(lambda x,y: x*y)),
