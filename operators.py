@@ -18,7 +18,10 @@ def power(x,y):
         raise ValueError("undefined power")
     if x<0 and y!=int(y):
         raise ValueError("cannot use a fraction as the power of a negative number")
-    return pow(x,y)
+    try:
+        return pow(x,y)
+    except OverflowError:
+        raise ValueError("result of power is too large")
 
 def modulu(x,y):
     if y==0 :
@@ -55,8 +58,12 @@ def factorial(x):
     return result
 
 def digit_sum(x):
+    if x<=0:
+            raise ValueError("# works only on positive numbers")
     # Convert number to string
     s = str(x)
+    if "e" in s:
+        raise ValueError("number is too large or too small to sum")
     total = 0
 
     # Loop through each character, convert 
@@ -83,34 +90,6 @@ operators = {"neg":Operator(priority=2,num_operands=1,position="unari",action=(l
           "#":Operator(priority=6,num_operands=1,position="postfix",action=digit_sum)}
 
 
-
-
-
-
-def main():
-    try:
-        print(operators["+"].action(3, 4))   # 7
-        print(operators["$"].action(3, 7))   # מקסימום 7
-        print(operators["&"].action(3, 7))   # 3 מינימום
-        print(operators["@"].action(4, 2))   # 3 ממוצע
-        print(operators["%"].action(7, 3))   # 1 מודולו
-        print(operators["!"].action(5))      # 120 עצרת
-        print(operators["#"].action(99))     # 18
-        print(operators["#"].action(18))     # 9
-        print(operators["#"].action(2.3))    # 5
-        print(operators["~"].action(---5))    # 5
-        print(operators["!"].action(5))     # 120
-        print(operators["!"].action(0))     # 1
-        print(operators["/"].action(6, 3))   # 2.0
-        print(operators["%"].action(7, 0))   # שגיאה
-    
-    except ValueError as e:
-        print(f"Error caught: {e}")
-
-
-
-if __name__ == "__main__":
-    main()
 
 
 
