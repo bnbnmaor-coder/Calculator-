@@ -45,9 +45,12 @@ def tokenize(text):
                 if text[i] == '-':
                     if len(tokens) == 0:
                         tokens.append(("unary_minus", text[i]))
-                    elif tokens[-1][0] == "unary_minus" or tokens[-1][0] == "openSograim":
+                    elif (tokens[-1][0] == "unary_minus"
+                          or tokens[-1][0] == "openSograim"):
                         tokens.append(("unary_minus", text[i]))
-                    elif tokens[-1][0] == "number" or tokens[-1][0] == "closeSograim" or tokens[-1][1] == '!' or tokens[-1][1] == '#':
+                    elif (tokens[-1][0] == "number"
+                          or tokens[-1][0] == "closeSograim"
+                          or tokens[-1][1] == '!' or tokens[-1][1] == '#'):
                         tokens.append(("subtraction_minus", text[i]))
                     else:
                         tokens.append(("sign_minus", text[i]))
