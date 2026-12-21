@@ -1,4 +1,4 @@
-def tokenizer(text):
+def tokenize(text):
     tokens = []
     i = 0
     operators = "+-*/^%$&@~!#"
@@ -29,7 +29,7 @@ def tokenizer(text):
                 raise ValueError("number cannot end with a dot")
                
             tokens.append(("number", text[start:i]))
-        # text has to be an operand or sograim
+        # text has to be an operator or sograim
         else:
             #text is sograim
             if text[i] in sograim:
@@ -67,7 +67,7 @@ def main():
         if x == "q":
             break
         try:
-            arr = tokenizer(x)
+            arr = tokenize(x)
             print(arr)
         except ValueError as e:
             print(f"Error caught: {e}")
