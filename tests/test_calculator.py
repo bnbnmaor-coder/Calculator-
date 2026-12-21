@@ -79,7 +79,3 @@ def test_simple(expr, expected):
 ])
 def test_complex(expr, expected):
     assert calc(expr) == pytest.approx(expected)
-
-
-
-    
