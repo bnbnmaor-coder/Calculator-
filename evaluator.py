@@ -104,7 +104,7 @@ def evaluate(tokens):
 
 
 def main():
-    for expr in ["-2^2", "--2^2", "(-2^2)", "-5-3*5", "-2*3", "2^-2", "-(3+4)", "-", "-3!", "-123#"]:
+    for expr in ["(-8)^0.5", "0^-1", "2^0.5", "(-8)^2", "(-8)^-1", "0^0"]:
     #expr =  input("enter a bitui: ")
         try:
             print(expr, "->", evaluate(tokenize(expr)))
