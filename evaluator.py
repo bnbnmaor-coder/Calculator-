@@ -1,5 +1,4 @@
 from operators import operators
-from tokenizer import tokenize
 
 
 def resolve_prefix(numbers, ops):
@@ -88,7 +87,9 @@ def evaluate(tokens):
                 ops.append(symbol)
 
             else:
-                while ops and operators[ops[-1]].priority >= operators[symbol].priority:
+                while (ops and
+                       operators[ops[-1]].priority
+                       >= operators[symbol].priority):
                     apply_top(numbers, ops)
                 ops.append(symbol)
             i += 1

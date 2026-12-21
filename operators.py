@@ -7,7 +7,7 @@ class Operator:
     priority: int
     num_operands: int
     position: str
-    action: callable
+    action: Callable
 
 
 def divide(x, y):
