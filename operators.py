@@ -13,6 +13,13 @@ def divide(x,y):
         raise ValueError("Cannot divide by zero")
     return x/y
 
+def power(x,y):
+    if x==0 and y<=0:
+        raise ValueError("undefined power")
+    if x<0 and y!=int(y):
+        raise ValueError("cannot use a fraction as the power of a negative number")
+    return pow(x,y)
+
 def modulu(x,y):
     if y==0 :
         raise ValueError("Cannot modulu by zero")
@@ -66,7 +73,7 @@ operators = {"neg":Operator(priority=2,num_operands=1,position="unari",action=(l
           "-":Operator(priority=1,num_operands=2,position="infix",action=(lambda x,y: x-y)),
           "*":Operator(priority=2,num_operands=2,position="infix",action=(lambda x,y: x*y)),
           "/":Operator(priority=2,num_operands=2,position="infix",action=divide),
-          "^":Operator(priority=3,num_operands=2,position="infix",action=(lambda x,y: pow(x,y))),
+          "^":Operator(priority=3,num_operands=2,position="infix",action=power),
           "%":Operator(priority=4,num_operands=2,position="infix",action=modulu),
           "$":Operator(priority=5,num_operands=2,position="infix",action=maximum),
           "&":Operator(priority=5,num_operands=2,position="infix",action=minimum),
