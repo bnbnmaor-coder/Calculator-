@@ -60,19 +60,3 @@ def tokenize(text):
 
     return tokens
 
-
-def main():
-    while True: 
-        x = input("enter a bitui: ")
-        if x == "q":
-            break
-        try:
-            arr = tokenize(x)
-            print(arr)
-        except ValueError as e:
-            print(f"Error caught: {e}")
-
-
-if __name__ == "__main__":
-    main()
-
