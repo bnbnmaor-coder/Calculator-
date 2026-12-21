@@ -68,6 +68,9 @@ def evaluate(tokens):
             sign_count += 1
             i += 1
 
+        elif kind == 'unary_minus':
+            ops.append("neg")
+            i += 1
         else:
             if sign_count != 0:
                 raise ValueError("minus cannot come before a operator")
@@ -101,7 +104,7 @@ def evaluate(tokens):
 
 
 def main():
-    for expr in ["2+-2", "2--3", "2+--3", "2+---3", "2*-(3+4)", "2--(3+4)", "2*-(3+-4)", "~-(3+4)", "2+-", "(3+-)"]:
+    for expr in ["-2^2", "--2^2", "(-2^2)", "-5-3*5", "-2*3", "2^-2", "-(3+4)", "-", "-3!", "-123#"]:
     #expr =  input("enter a bitui: ")
         try:
             print(expr, "->", evaluate(tokenize(expr)))
