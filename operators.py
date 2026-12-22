@@ -24,6 +24,7 @@ def power(x, y):
             "cannot use a fraction as the power of a negative number")
     try:
         return pow(x, y)
+    # number is too large
     except OverflowError:
         raise ValueError("result of power is too large")
 
@@ -55,8 +56,10 @@ def tilda(x):
 
 
 def factorial(x):
+    # atseret on a negative number '-2!' - invalid
     if x < 0:
         raise ValueError("atseret(!) cannot be negative")
+    # atseret on a decimal number 'o.5!' - invalid
     if x != int(x):
         raise ValueError("Atseret must not be on a decimal number")
     x = int(x)
@@ -69,16 +72,16 @@ def factorial(x):
 
 
 def digit_sum(x):
+    # number is negative '-3#' - invalid
     if x <= 0:
         raise ValueError("# works only on positive numbers")
     # Convert number to string
     s = str(x)
+    # number is too big or too small
     if "e" in s:
         raise ValueError("number is too large or too small to sum")
     total = 0
 
-    # Loop through each character, convert
-    # to digit, and add to sum
     for ch in s:
         if ch.isdigit():
             total += int(ch)

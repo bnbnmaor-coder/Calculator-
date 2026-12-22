@@ -1,4 +1,15 @@
 def tokenize(text):
+    """Split a math expression into a list of classified tokens.
+    Args:
+        A math expression as string("3 + 4 * 2").
+    Returns:
+        A list of (kind, value) tuples. The kind is one of: number,
+        operator, openSograim, closeSograim, unary_minus, sign_minus
+        or subtraction_minus.
+    Raises:
+        ValueError: contains an unknown character,
+            or contains an unacceptable number such as ".5", "5." or "1.2.3".
+    """
     tokens = []
     i = 0
     operators = "+-*/^%$&@~!#"
