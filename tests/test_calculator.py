@@ -7,6 +7,7 @@ def calc(expr):
     return evaluate(tokenize(expr))
 
 
+# 5 בדיקות על קלטים לא תקינים
 @pytest.mark.parametrize("expr", [
     "3^*2",     # סימנים במקום אסור
     "abc",      # מחרוזת אקראית
@@ -19,6 +20,7 @@ def test_invalid(expr):
         calc(expr)
 
 
+# 8 בדיקות על מקרי קצה
 @pytest.mark.parametrize("expr", [
     "(3+4",
     "3+4)",
@@ -34,6 +36,7 @@ def test_edge_cases(expr):
         calc(expr)
 
 
+# 15 בדיקות פשוטות
 @pytest.mark.parametrize("expr, expected", [
     ("2+5*3", 17),
     ("7@3!", 6.5),
@@ -55,6 +58,7 @@ def test_simple(expr, expected):
     assert calc(expr) == expected
 
 
+# 20 בדיקות מורכבות
 @pytest.mark.parametrize("expr, expected", [
     ("2 + --(3+4) * 2^2 - 6/3", 28),
     ("((2+3)*4) - (6/2) + 5^2", 42),
